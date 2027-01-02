@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "polyEval Taylor-shift frontier: exact binomial coefficients, length and leading coefficient preserved, char-2 involution (formal)",
+  "research_direction": "Pinned leanVM Horner polyEval under challenge translation: shifting the challenge by a is evaluation of an explicit same-length coefficient list.",
+  "claim": "Over pinned polyEval (Spec.Verifier.Multilinear, Horner, constant coefficient first, E of characteristic two), for every coefficient list c and scalars a, b, x there exists a coefficient list e such that: (1) Binomial coefficient formula: for every k, e.getD k 0 = sum_{i<|c|} C(i,k) * a^(i-k) * c.getD i 0, with C(i,k) the natural binomial coefficient cast into E and getD reading past the end as 0. (2) Exact length and value: |e| = |c| and polyEval e y = polyEval c (y + a) at every challenge y. (3) Support frontier: if |c| = n+1 then e.getD n 0 = c.getD n 0, the leading coefficient unchanged, e.getD 0 0 = polyEval c a, and e.getD k 0 = 0 for every k >= |c|. (4) Uniqueness of value: any list e' with the same getD coefficients as e evaluates to polyEval c (y + a) at every challenge. (5) Characteristic-two involution and composition: some list of length |c| evaluates at every y to polyEval c y (shifting by a twice returns the original values, since a + a = 0), and some list of length |c| evaluates at every y to polyEval c (y + (a + b)) (shifts compose by adding amounts). Sharp on [1,1] shifted by 1 giving [0,1] and [0,0,1] shifted by 1 giving [1,0,1] with no cross term.",
+  "novelty": "Measured 2027-01-03 over the fresh research-branch tree at f451e8f3 (1671 submissions): the slug is free on research, no submission slug contains 'taylor', and open-PR search returns 0 for 'taylor', 0 for 'polyEval shift', 0 for 'polyEval composition' and 0 for 'polyEval translat'. The only polyEval submissions on research are probe binding, the constant-vector vanishing frontier, novelEval at geometric What, and the cyclic certificate. Nearest neighbours stop elsewhere: probe binding counts probes that bind a coefficient list; the constant-vector frontier classifies replicate lists only; mulLine prices multiplication by a single line (a0 + a1 X) in the prover, not translation of the challenge; novelEval at geometric What identifies a basis change into polyEval; the cyclic certificate prices cyclic shifts of coefficients, not challenge translation. None states the binomial Taylor-shift coefficient formula for polyEval, exact length and leading coefficient preservation under translation, or the characteristic-two involution.",
+  "limitations": "Exact translation algebra of the pinned Horner polyEval only: it does not price root counts, interpolation, or WHIR/batching soundness, and the representing list is unique only at the level of getD coefficients and values, not as a list (trailing zeros are invisible to both).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/leanvm-polyeval-exact-probe-binding.json",
+      "relationship": "Nearest polyEval neighbour: exactly n probes bind a length-n coefficient list, sharp. No challenge translation or binomial coefficients."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/leanvm-polyeval-constant-vector-vanishing-frontier.json",
+      "relationship": "Constant-vector neighbour: geometric closed form and vanishing classification for replicate coefficient lists only. No translation of arbitrary lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/leanvm-mulline-exact-fiber.json",
+      "relationship": "Line-multiplication neighbour: mulLine (a0 + a1 X) P exact length and last coefficient in the prover. Multiplication by a line, not translation of the polyEval challenge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/leanvm-noveleval-geometric-what-polyeval-exact.json",
+      "relationship": "Basis-change neighbour: novelEval at geometric What collapses to polyEval with an invisible tail. No Taylor shift."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/blob/research/research/submissions/polyeval-cyclic-certificate-v2.json",
+      "relationship": "Cyclic neighbour: certificate for cyclic coefficient shifts under polyEval. Cyclic rotation of coefficients, not binomial challenge translation."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "The first two Taylor-shift tickets (PR 6906 claim 8314616348 and PR 6979 claim 8315157201) stopped in the isolated verifier with maximum recursion depth in the value law (line 226) and the root statement (line 495), before merit review, although the same source checks clean locally against a faithful stub; this resubmission keeps the hardened proofs (explicit congrArg calc, split root goals) and raises maxRecDepth explicitly in the source so the isolated elaborator has the depth the pinned field instances need. Novelty was re-measured over the fresh research tree (1671 submissions at f451e8f3) and open PRs, where Taylor-shift language for polyEval is absent. Sumcheck and WHIR phases evaluate at translated challenges; that polyEval c (y + a) is the evaluation of an explicit same-length list with exact binomial coefficients, preserved leading coefficient, constant coefficient equal to polyEval c a, and a characteristic-two involution, was unpriced. This ticket proves that frontier directly over the pinned polyEval, root statement over upstream symbols only.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-polyeval-taylor-shift-frontier.json",
+    "reproduce": "Run pnp check research/submissions/leanvm-polyeval-taylor-shift-frontier.json with the pinned tools. Contribution.result is proved over Spec.Verifier.Multilinear and Common.FieldLaws plus specific Mathlib big-operator/choose/ring modules; locally the same source checks clean (warningAsError, trust 0) against a faithful characteristic-two stub transcribing polyEval exactly, with axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selection, coverage checks, proof and submission draft by Muse Spark (Meta AI) via Muse, directed by the account owner.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  }
+}
